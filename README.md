@@ -28,4 +28,11 @@ The renderer rejects a pinpoint or excerpt absent from the packet. This checks i
 
 Tell Codex, Claude Code, or another coding assistant: “Set up this fork for my jurisdiction, language and citation preferences.” Follow [AGENTS.md](AGENTS.md) for the same setup by hand. Run `python3 -m unittest` for the offline checks.
 
-[MIT license](LICENSE)
+## Credit and citation
+
+Original project concept and research direction by [EileenNa-Liu](https://github.com/EileenNa-Liu).
+If this project informs a paper, presentation, or derivative project, please cite the original.
+
+> EileenNa-Liu. (2026). *Juris Memo* [Computer software]. https://github.com/EileenNa-Liu/juris-memo
+
+GitHub provides APA and BibTeX citations through **Cite this repository**. Copies and substantial portions of the code must retain the copyright and permission notices under the [MIT License](LICENSE).
