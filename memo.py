@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from tempfile import NamedTemporaryFile
 from urllib.parse import urlsplit
 
 from codex_runner import NUMBER, STRING, array, ask, obj
@@ -151,6 +152,16 @@ def render(request, packet, draft, style):
     return "\n".join(lines) + "\n"
 
 
+def write_private(path, value):
+    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as scratch:
+        temporary = Path(scratch.name)
+        scratch.write(value)
+    try:
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
 def main():
     profile_path = Path(__file__).resolve().parent / "private/profile.json"
     profile = json.loads(profile_path.read_text(encoding="utf-8")) if profile_path.exists() else {}
@@ -173,10 +184,10 @@ def main():
     packet = (json.loads(args.packet.read_text(encoding="utf-8")) if args.packet else
               ask(DISCOVER, request, RESEARCH, web=True))
     packet["cases"] = packet["cases"][:args.limit]
-    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     packet_path = args.out.with_suffix(".evidence.json")
     if not args.packet or packet_path.resolve() != args.packet.resolve():
-        packet_path.write_text(json.dumps(packet, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        write_private(packet_path, json.dumps(packet, indent=2, ensure_ascii=False) + "\n")
     case_index(packet)
     if args.discovery_only:
         print(packet_path)
@@ -191,8 +202,8 @@ def main():
         draft = ask(SYNTHESIZE, dict(data, validation_error=str(error)), DRAFT)
         markdown = render(request, packet, draft, args.style)
     claims_path = args.out.with_suffix(".claims.json")
-    claims_path.write_text(json.dumps(draft, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    args.out.write_text(markdown, encoding="utf-8")
+    write_private(claims_path, json.dumps(draft, indent=2, ensure_ascii=False) + "\n")
+    write_private(args.out, markdown)
     print(args.out)
     if args.docx:
         try:
