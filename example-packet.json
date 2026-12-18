@@ -1,0 +1,17 @@
+{
+  "queries": ["Fictional packet demonstrating the JSON format"],
+  "cases": [
+    {
+      "name": "Example Applicant v Example Respondent",
+      "citation": "2026 EXAMPLE 1",
+      "decision_date": "2026-01-01",
+      "court": "Fictional Court",
+      "url": "https://example.org/fictional-reasons",
+      "subsequent_treatment": "Fictional example. No authority.",
+      "passages": [
+        {"para": 17, "quote": "This fictional paragraph demonstrates the format of a case passage."}
+      ]
+    }
+  ],
+  "gaps": ["Replace this fictional record with verified public reasons before use."]
+}
